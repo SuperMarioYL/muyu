@@ -1,6 +1,6 @@
 {
   "tool": "muyu",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "environment": "offline quickstart (score/check need no API key; rewrite does)",
   "limitations": "the rewrite pass needs a configured MUYU_API_KEY and is not part of this recorded run; its before/after outputs ship as examples/*.md",
   "steps": [

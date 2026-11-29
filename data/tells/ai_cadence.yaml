@@ -100,7 +100,7 @@ tells:
   severity: 2
 - id: embark-journey
   category: ai-cadence
-  pattern: \bembark on (?:your|this|the) (?:journey|adventure)\b
+  pattern: \bembark on (?:your|this|the) (?:\w+ )?(?:journey|adventure)\b
   explanation_zh: AI 旅程隐喻
   example_before: embark on your language journey
   example_after: start learning

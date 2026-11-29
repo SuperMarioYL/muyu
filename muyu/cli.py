@@ -7,6 +7,7 @@ import sys
 
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from . import __version__
@@ -31,7 +32,9 @@ CAT_STYLES = {
 
 
 def _print_report(report, label: str) -> None:
-    table = Table(title=f"muyu score — {label}", show_lines=False)
+    # Every non-literal string below is draft or library text: escape it so rich
+    # prints it instead of parsing the author's brackets as markup.
+    table = Table(title=f"muyu score — {escape(label)}", show_lines=False)
     table.add_column("native-tone", justify="right", style="bold")
     table.add_column("words", justify="right")
     table.add_column("tells", justify="right")
@@ -47,10 +50,10 @@ def _print_report(report, label: str) -> None:
             continue
         console.print(f"\n[bold]segment {seg.index + 1}[/bold]")
         for hit in seg.hits:
+            style = CAT_STYLES.get(hit.category, "white")
             console.print(
-                f"  [{CAT_STYLES.get(hit.category, 'white')}]{hit.tell_id}[/"
-                f"{CAT_STYLES.get(hit.category, 'white')}]"
-                f"  [dim]{hit.matched}[/dim]  (severity {hit.severity})"
+                f"  [{style}]{escape(hit.tell_id)}[/{style}]"
+                f"  [dim]{escape(hit.matched)}[/dim]  (severity {hit.severity})"
             )
 
 
@@ -70,7 +73,7 @@ def tells() -> None:
     table.add_column("example (before → after)")
     for t in lib:
         table.add_row(
-            t.id, t.category, f"{t.example_before} → {t.example_after}"
+            escape(t.id), t.category, f"{escape(t.example_before)} → {escape(t.example_after)}"
         )
     console.print(table)
 
@@ -122,13 +125,15 @@ def rewrite(
         # The draft alone — the report below carries the original text in its
         # "Before" blocks, so `muyu check` needs this file, not the report.
         out_rewrite.write(result.rewritten_text + "\n")
-        console.print(f"[green]wrote[/green] {out_rewrite.name} (rewritten draft)")
+        console.print(f"[green]wrote[/green] {escape(out_rewrite.name)} (rewritten draft)")
     doc = render_pairs(result) + "\n" + render_delta(report, after, label=f"rewrite ({platform})")
     if out:
         out.write(doc)
-        console.print(f"[green]wrote[/green] {out.name} (before/after report)")
+        console.print(f"[green]wrote[/green] {escape(out.name)} (before/after report)")
     else:
-        console.print(doc)
+        # The report is markdown carrying the user's and the model's text: print it
+        # as text, never through the markup parser.
+        console.print(doc, markup=False)
     console.print(
         f"[bold]native-tone: {report.score} → {after.score}[/bold] "
         f"([green]{after.score - report.score:+d}[/green])"

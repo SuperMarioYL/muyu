@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+Fix release: four defects in the shipped v0.2.0 scorer and report, no new features.
+
+- Tell library — ten of the 68 rules never matched their own `example_before`
+  (`discussed about`, `make a photo`, `eat your medicine`, `join the IELTS exam`,
+  `spent two hours to write`, `insisted his opinion`, `suits for`, `I think this
+  plan is not good`, `embark on your language journey`, `in last April`), because
+  the patterns were narrower than the phrasings the library ships. The patterns
+  now cover the inflections/articles/objects they were written for, and the
+  adjacency-bound `time-when-last` pattern was replaced by the actual tell
+  (`in/on/at` + `last/next` + time noun) so it no longer depends on the verb.
+  `tests/test_tells.py` now requires every tell to fire on its own example.
+- `suit-for` no longer fires on correct English. Its pattern made the `-able`
+  optional, so "This course is suitable for beginners." scored native-tone 0 with
+  one tell; the rule now matches `suits? for` only (the misuse it documents).
+- The "no English words" refusal no longer has a numeric hole. It checked for
+  ASCII alphanumeric tokens, so a Chinese-only draft containing a number
+  ("今天 2024 年的分享") still scored 100 with 1 word; the guard now requires at
+  least one English letter. Scored drafts are unchanged.
+- Draft text is no longer parsed as rich markup. The report interpolated the
+  matched span and the file label into markup source, so `It's not just a [tool],
+  it's a` printed as `It's not just a , it's a`, and a closing tag in the matched
+  span crashed the command with `MarkupError`. User and library text is escaped,
+  and the `rewrite` report is printed as plain text.
+
 ## 0.2.0 — 2026-10-25
 
 Fix release: four defects in the shipped v0.1.0 loop, no new features.

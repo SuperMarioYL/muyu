@@ -37,21 +37,21 @@ tells:
   severity: 3
 - id: eat-medicine
   category: collocation-transfer
-  pattern: \beat(?:ing)? (?:the |my )?(?:medicine|pills?)\b
+  pattern: \beat(?:ing|s)? (?:the |my |your |his |her )?(?:medicine|pills?)\b
   explanation_zh: 「吃药」直译 eat medicine；英语用 take
   example_before: Remember to eat your medicine on time.
   example_after: Remember to take your medicine on time.
   severity: 3
 - id: make-photos
   category: collocation-transfer
-  pattern: \bmake (?:photos?|pictures?)\b
+  pattern: \bmake (?:a |an |some )?(?:photos?|pictures?)\b
   explanation_zh: 「拍照」直译 make photos；英语用 take photos
   example_before: Let me make a photo of this view.
   example_after: Let me take a photo of this view.
   severity: 2
 - id: discuss-about
   category: collocation-transfer
-  pattern: \bdiscuss (?:about|on)\b
+  pattern: \bdiscuss(?:ed|es|ing)? (?:about|on)\b
   explanation_zh: discuss 本身及物，「讨论关于」是中式冗余
   example_before: We discussed about the plan yesterday.
   example_after: We discussed the plan yesterday.
@@ -107,7 +107,7 @@ tells:
   severity: 1
 - id: join-exam
   category: collocation-transfer
-  pattern: \bjoin (?:the |an? )?(?:exam|test|interview)\b
+  pattern: \bjoin (?:the |an? |my |your )?(?:\w+ )?(?:exam|test|interview)\b
   explanation_zh: 「参加考试/面试」用 take，不是 join
   example_before: I will join the IELTS exam next month.
   example_after: I'm taking the IELTS next month.
@@ -135,14 +135,14 @@ tells:
   severity: 1
 - id: spend-time-to-do
   category: collocation-transfer
-  pattern: \bspend (?:much |a lot of |some |two |three |\d+ )?(?:hours?|days?|minutes?|time) to \w+
+  pattern: \bspen[dt]s? (?:much |a lot of |some |two |three |four |five |\d+ )?(?:hours?|days?|minutes?|time) to \w+
   explanation_zh: 「花时间做某事」的 spend time doing，不是 to do
   example_before: I spent two hours to write this post.
   example_after: I spent two hours writing this post.
   severity: 2
 - id: insist-opinion
   category: collocation-transfer
-  pattern: \binsist (?:my|his|her|their|our) (?:opinion|view|idea)
+  pattern: \binsist(?:s|ed|ing)? (?:my|his|her|their|our) (?:opinion|view|idea)
   explanation_zh: 「坚持意见」insist 后接 on + 名词或从句，不直接接物主代词
   example_before: He insisted his opinion in the meeting.
   example_after: He stood by his view in the meeting.
@@ -163,7 +163,7 @@ tells:
   severity: 1
 - id: suit-for
   category: collocation-transfer
-  pattern: \bsuit(?:able)? for (?:me|you|us|them|him|her|beginners|newcomers)\b
+  pattern: \bsuits? for \w+
   explanation_zh: 「适合我」的 suit sb 不加 for（suitable for 才带 for）
   example_before: This camera suits for beginners.
   example_after: This camera suits beginners.
@@ -184,7 +184,7 @@ tells:
   severity: 3
 - id: think-not-good
   category: word-order
-  pattern: \b(?:I|we) think (?:it|this|that|he|she) (?:is|was) not\b
+  pattern: \b(?:I|we) think (?:\w+ ){0,2}(?:is|was) not\b
   explanation_zh: 「我认为它不好」的否定位置；英语把否定提前：I don't think it's good
   example_before: I think this plan is not good.
   example_after: I don't think this plan is good.
@@ -233,7 +233,7 @@ tells:
   severity: 1
 - id: time-when-last
   category: word-order
-  pattern: '\b(?:visited|finished|arrived|started|joined) (?:in|on) (?:last|next) '
+  pattern: '\b(?:in|on|at) (?:last|next) (?:week|month|year|spring|summer|autumn|fall|winter|January|February|March|April|May|June|July|August|September|October|November|December)\b(?!''s|’s)'
   explanation_zh: 「上个星期」的 last 前不加介词（last week 不是 in last week）
   example_before: We visited Kyoto in last April.
   example_after: We visited Kyoto last April.

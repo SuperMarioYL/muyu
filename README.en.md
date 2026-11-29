@@ -94,6 +94,9 @@ The data layer is plain YAML (`data/tells/`, `data/platforms/`) — add rules an
 | before/after + per-category delta report | ✅ v0.1.0 |
 | `--out-rewrite` emits the rewrite, so check measures it | ✅ v0.2.0 |
 | Empty / Chinese-only input is refused (no false 100) | ✅ v0.2.0 |
+| All 68 tell rules match their own example (no dead rules) | ✅ v0.3.0 |
+| Correct English (`suitable for`) is not scored as a tell | ✅ v0.3.0 |
+| Numeric-token Chinese drafts are refused; report text renders literally | ✅ v0.3.0 |
 | Auto-posting to any platform | ❌ never (boundary) |
 | Full Chinese ghost-writing / translation | ❌ editing ≠ ghost-writing |
 | Grammar correction | ❌ that's Grammarly's lane |
@@ -117,8 +120,9 @@ The core (scorer + tell library + base platform packs) is **open-source, forever
 ## Roadmap
 
 - **v0.2.0 (shipped)**: fixes to the shipped loop — `--out-rewrite` so check measures the rewrite; empty/Chinese-only input is refused instead of scoring 100; the demo measures the draft itself (40 → 100); the demo CI drift gate works again
-- **v0.3.0**: brand voice packs (consistent voice across a series); more platforms (YouTube about / LinkedIn) — when real demand shows up
-- **v0.4.0**: community tell-library contributions (rules PRs with sources + examples)
+- **v0.3.0 (shipped)**: four scoring-trust fixes — ten tell rules no longer fail on their own examples; `suitable for` is no longer scored as a tell (it zeroed a correct sentence); numeric-token Chinese drafts are refused instead of scoring 100; bracketed draft text is no longer parsed as rich markup (no more crash or dropped words)
+- **v0.4.0**: brand voice packs (consistent voice across a series); more platforms (YouTube about / LinkedIn) — when real demand shows up
+- **v0.5.0**: community tell-library contributions (rules PRs with sources + examples)
 - Still owed: native-reader blind-test results for the three sample pairs; full-loop (incl. rewrite) demo gif
 - Never: auto-posting, account management, gray-area bulk rewriting
 

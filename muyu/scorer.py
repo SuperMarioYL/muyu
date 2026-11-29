@@ -114,10 +114,18 @@ def _words(text: str) -> int:
     return len(re.findall(r"[A-Za-z0-9'’-]+", text))
 
 
+def _has_english_letter(text: str) -> bool:
+    import re
+
+    # Digits are word *tokens* (they count toward the per-100-words density) but
+    # they are not English text: a Chinese draft with a year in it ("今天 2024
+    # 年的分享") must not pass as an English draft.
+    return re.search(r"[A-Za-z]", text) is not None
+
+
 def score_text(text: str, tells: list[Tell] | None = None) -> ScoreReport:
     tells = tells or load_tells()
-    words = _words(text)
-    if not words:
+    if not _has_english_letter(text):
         # The score is "tells per 100 words", so a draft with no English words has
         # no measurable value: every hit-free input would come out at a perfect 100
         # (density 0). Refuse it instead of reporting a score nobody can act on.

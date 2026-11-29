@@ -10,7 +10,7 @@
  "meta": {
   "visual_profile": "neon-particle",
   "demo_source": "docs/demo-results.json",
-  "implementation_version": "0.2.0"
+  "implementation_version": "0.3.0"
  },
  "hero": {
   "eyebrow": {
@@ -140,8 +140,8 @@
    "en": "Recorded run"
   },
   "note": {
-   "zh": "v0.2.0 的离线终端实录：score 两份原始草稿（40 分与 52 分）→ check 复检改写稿 native-1.md 的 delta（+60）→ presets 端点预设。演示直接对 examples/draft-*.md 与 examples/native-*.md 跑，不再把带原文的 before/after 对照页当输入。打分与复检全程离线、零模型调用；命令与输出逐字记录于 docs/demo-results.json，重跑逐字一致。",
-   "en": "Real offline terminal output from v0.2.0: two raw drafts scored (40 and 52) -> check the delta on the rewritten native-1.md (+60) -> presets. The demo runs against examples/draft-*.md and examples/native-*.md, not the annotated before/after gallery page. Scoring and checking are fully offline with zero model calls; commands and outputs are recorded verbatim in docs/demo-results.json and reproduce byte-identically."
+   "zh": "v0.3.0 的离线终端实录：score 两份原始草稿（40 分与 52 分）→ check 复检改写稿 native-1.md 的 delta（+60）→ presets 端点预设。演示直接对 examples/draft-*.md 与 examples/native-*.md 跑，不再把带原文的 before/after 对照页当输入。打分与复检全程离线、零模型调用；命令与输出逐字记录于 docs/demo-results.json，重跑逐字一致。",
+   "en": "Real offline terminal output from v0.3.0: two raw drafts scored (40 and 52) -> check the delta on the rewritten native-1.md (+60) -> presets. The demo runs against examples/draft-*.md and examples/native-*.md, not the annotated before/after gallery page. Scoring and checking are fully offline with zero model calls; commands and outputs are recorded verbatim in docs/demo-results.json and reproduce byte-identically."
   },
   "source": "https://github.com/SuperMarioYL/muyu/blob/main/docs/demo-results.json",
   "steps": [
@@ -232,14 +232,14 @@
      "zh": "按平台改写",
      "en": "Rewrite per platform"
     },
-    "code": "export MUYU_PRESET=deepseek MUYU_API_KEY=sk-...\nmuyu rewrite draft.md --platform substack --lock \"Muyu\" --out rewrite.md"
+    "code": "export MUYU_PRESET=deepseek MUYU_API_KEY=sk-...\nmuyu rewrite draft.md --platform substack --lock \"Muyu\"\n  --out report.md --out-rewrite draft.native.md"
    },
    {
     "title": {
      "zh": "复检 delta",
      "en": "Check the delta"
     },
-    "code": "muyu check rewrite.md --baseline 40"
+    "code": "muyu check draft.native.md --baseline 40"
    }
   ]
  }

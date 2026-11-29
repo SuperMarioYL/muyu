@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from muyu.scorer import score_text
 from muyu.tells import load_tells
 
 
@@ -14,18 +15,34 @@ def test_every_pattern_compiles():
         re.compile(t.pattern)  # already compiled in Tell; this re-asserts validity
 
 
-def test_example_before_fires_and_after_does_not():
-    fired = clean = 0
-    for t in load_tells():
-        if t.regex.search(t.example_before):
-            fired += 1
-        if not t.regex.search(t.example_after):
-            clean += 1
-    # at least 85% of tells must fire on their own before-example, and at
-    # least 90% must NOT fire on their after-example (a few afters keep the
-    # corrected phrase which other tells legitimately still match)
-    assert fired >= 0.85 * len(load_tells()), f"only {fired} tells fire on their example"
-    assert clean >= 0.90 * len(load_tells()), f"only {clean} afters are clean"
+def test_every_tell_fires_on_its_own_example_before():
+    """A tell that cannot match its own example is dead weight in the library.
+
+    v0.2.0 shipped ten such rules (tense/article/possessive/adjacency gaps) and
+    the old "85% of tells must fire" tolerance hid them, so the advertised rule
+    count did not match the scorer's recall.
+    """
+    missing = [t.id for t in load_tells() if not t.regex.search(t.example_before)]
+    assert not missing, f"{len(missing)} tells never match their own example_before: {missing}"
+
+
+def test_example_after_strings_are_mostly_clean():
+    lib = load_tells()
+    clean = [t.id for t in lib if not t.regex.search(t.example_after)]
+    # a few afters keep the corrected phrase, which other tells legitimately match
+    assert len(clean) >= 0.90 * len(lib), f"only {len(clean)}/{len(lib)} afters are clean"
+
+
+def test_suitable_for_is_not_a_tell():
+    """`suitable for` is correct English; the tell is `suit sb` without `for`."""
+    report = score_text("This course is suitable for beginners.")
+    assert report.hits == [], [h.tell_id for h in report.hits]
+    assert report.score >= 95
+
+
+def test_suit_for_still_fires():
+    report = score_text("This camera suits for beginners.")
+    assert [h.tell_id for h in report.hits] == ["suit-for"]
 
 
 def test_platform_packs_load():

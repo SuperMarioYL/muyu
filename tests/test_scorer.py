@@ -1,12 +1,15 @@
 """Scorer: stability, calibration band, category coverage, segment reports."""
 
+import io
 import sys
 from pathlib import Path
 
 import pytest
+from rich.console import Console
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from muyu import cli
 from muyu.scorer import score_text, split_segments
 from muyu.tells import load_tells
 
@@ -85,13 +88,48 @@ def test_report_to_dict_roundtrip():
     assert all("hits" in s and "text" in s for s in d["segments"])
 
 
-@pytest.mark.parametrize("text", ["", "   \n\n\t ", "今天我想分享一下我的京都之旅，非常漂亮。\n"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "",
+        "   \n\n\t ",
+        "今天我想分享一下我的京都之旅，非常漂亮。\n",
+        # digits are word tokens but not English: v0.2.0's guard answered 100 here
+        "今天 2024 年的分享\n",
+        "京都之旅 10 天\n",
+    ],
+)
 def test_input_without_english_words_is_refused(text):
     """The score is per 100 English words, so wordless input has no score at all.
 
     v0.1.0 answered 100 here (`_words(text) or 1` turned "no words" into "1 word"),
     which read as a perfect native-tone draft for an empty file or a Chinese one.
+    v0.2.0 only looked for ASCII alphanumeric tokens, so a Chinese draft with a
+    number in it ("今天 2024 年的分享") still scored 100.
     """
     with pytest.raises(SystemExit) as exc:
         score_text(text, TELLS)
     assert "no English words" in str(exc.value)
+
+
+def test_report_renders_bracketed_draft_text_literally(monkeypatch):
+    """Draft text is data, not rich markup: the author's brackets must survive.
+
+    v0.2.0 interpolated the matched span and the file label straight into markup
+    source, so "It's not just a [tool], it's a" printed as "It's not just a ,
+    it's a", and a closing tag inside the span raised MarkupError.
+    """
+    buf = io.StringIO()
+    monkeypatch.setattr(
+        cli, "console", Console(file=buf, width=200, color_system=None)
+    )
+    report = score_text(
+        "It's not just a [tool], it's a lifestyle. "
+        "It's not just a [/dim], it's a habit."
+    )
+    cli._print_report(report, label="[red]draft.md")
+
+    out = buf.getvalue()
+    assert "It's not just a [tool], it's a" in out
+    assert "[/dim]" in out
+    assert "[red]draft.md" in out
